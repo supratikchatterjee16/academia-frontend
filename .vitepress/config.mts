@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { generateSidebar } from 'vitepress-sidebar' // Using standard generateSidebar for multi-routing
+import { MermaidPlugin, MermaidMarkdown } from 'vitepress-mermaid-viewer'
 
 // https://vitepress.dev
 export default defineConfig({
@@ -71,10 +72,18 @@ export default defineConfig({
     ])
   },
   
-  markdown: { math: true },
+  markdown: { 
+    math: true,
+    config: (md) => {
+      MermaidMarkdown(md, { class: 'mermaid' });
+    },
+  },
   srcDir: 'academia',
   cleanUrls: true,
   lastUpdated: true,
   base: '/academia-frontend/',
   sitemap: { hostname: "https://github.io" },
+  vite: {
+    plugins: [MermaidPlugin()],
+  },
 });
